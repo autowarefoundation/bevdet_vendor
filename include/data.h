@@ -22,13 +22,13 @@ struct camParams{
   {
   }
 
-    int N_img;
+    int N_img{0};
 
-    Eigen::Quaternion<float> ego2global_rot;
-    Eigen::Translation3f ego2global_trans;
+    Eigen::Quaternion<float> ego2global_rot{Eigen::Quaternion<float>::Identity()};
+    Eigen::Translation3f ego2global_trans{Eigen::Translation3f::Identity()};
 
-    Eigen::Quaternion<float> lidar2ego_rot;
-    Eigen::Translation3f lidar2ego_trans;
+    Eigen::Quaternion<float> lidar2ego_rot{Eigen::Quaternion<float>::Identity()};
+    Eigen::Translation3f lidar2ego_trans{Eigen::Translation3f::Identity()};
     // 
     std::vector<Eigen::Matrix3f> cams_intrin;
     std::vector<Eigen::Quaternion<float>> cams2ego_rot;
@@ -36,7 +36,7 @@ struct camParams{
     //
     std::vector<std::string> imgs_file;
 
-    unsigned long long timestamp;
+    unsigned long long timestamp{0};
     std::string scene_token;
 };
 
